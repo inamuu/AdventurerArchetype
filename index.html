@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>冒険者タイプ診断</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero-header">
+        <p class="eyebrow">Adventure Archetype Quiz</p>
+        <h1>あなたはどの冒険者？</h1>
+        <p class="hero-copy">
+          20の質問から行動傾向を読み取り、10種類の冒険者タイプの中から最も近い資質を診断します。
+        </p>
+      </header>
+
+      <main class="panel-stack">
+        <section class="panel" id="intro-screen">
+          <div class="panel-copy">
+            <h2>診断の概要</h2>
+            <p>
+              質問は全部で20問です。各設問で、いちばん自分らしい選択肢を1つだけ選んでください。
+            </p>
+          </div>
+
+          <div class="intro-grid">
+            <article class="intro-card">
+              <span class="intro-number">20</span>
+              <h3>設問数</h3>
+              <p>回答時間はおよそ3〜5分です。</p>
+            </article>
+            <article class="intro-card">
+              <span class="intro-number">10</span>
+              <h3>冒険者タイプ</h3>
+              <p>勇者から賢者まで、個性の違いを見極めます。</p>
+            </article>
+            <article class="intro-card">
+              <span class="intro-number">1</span>
+              <h3>結果表示</h3>
+              <p>最終結果に加えて、相性の高い上位タイプも表示します。</p>
+            </article>
+          </div>
+
+          <button class="primary-button" id="start-button">診断を始める</button>
+        </section>
+
+        <section class="panel hidden" id="quiz-screen" aria-live="polite">
+          <div class="quiz-meta">
+            <div>
+              <p class="progress-label" id="progress-label">第1問 / 20問</p>
+              <h2 id="question-text">質問文</h2>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="option-list" id="option-list"></div>
+
+          <div class="quiz-actions">
+            <button class="secondary-button" id="back-button">前の質問へ</button>
+            <button class="primary-button" id="next-button" disabled>次へ</button>
+          </div>
+        </section>
+
+        <section class="panel hidden" id="result-screen">
+          <div class="result-layout">
+            <div class="result-visual" id="result-visual"></div>
+            <div class="result-copy">
+              <p class="eyebrow">診断結果</p>
+              <h2 id="result-name">勇者</h2>
+              <p class="result-catch" id="result-catch">仲間を照らす先導者</p>
+              <p class="result-description" id="result-description"></p>
+              <div class="trait-list" id="trait-list"></div>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <article class="result-card">
+              <h3>このタイプの強み</h3>
+              <ul id="result-strengths"></ul>
+            </article>
+            <article class="result-card">
+              <h3>向いている立ち回り</h3>
+              <p id="result-role"></p>
+            </article>
+            <article class="result-card">
+              <h3>気をつけたい点</h3>
+              <p id="result-caution"></p>
+            </article>
+          </div>
+
+          <section class="ranking-panel">
+            <div class="ranking-header">
+              <h3>相性が高い冒険者タイプ</h3>
+              <p>診断スコア上位3タイプ</p>
+            </div>
+            <div id="ranking-list"></div>
+          </section>
+
+          <div class="result-actions">
+            <button class="secondary-button" id="restart-button">もう一度診断する</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
